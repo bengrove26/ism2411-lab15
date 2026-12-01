@@ -10,7 +10,10 @@ print("---Exercise 1---")
 
 by_region = (df.groupby("region")["revenue"].sum().reset_index().sort_values("revenue", ascending=False))
 print(by_region)
-
+# ==========================================
+# Exercise 1 (Seaborn version for Exercise 5)
+# Business question: Which region creates the most revenue?
+# ==========================================
 plt.figure(figsize=(8, 5))
 plt.bar(by_region["region"], by_region["revenue"], color="#2E86AB")
 plt.title("Total Revenue by Region")
@@ -25,7 +28,10 @@ plt.close()
 print("---Exercise 2---")
 
 monthly = df.groupby("month")["revenue"].sum()
-
+# ==========================================
+# Exercise 2
+# Business question: How does revenue change month to month, and when does it peak?
+# ==========================================
 plt.plot(monthly.index, monthly.values, marker="o")
 plt.xticks(range(1, 13))
 plt.title("Monthly Revenue Trend")
@@ -37,7 +43,10 @@ plt.close()
 # December is the peak month with revenue 25.9% higher than the average monthly revenue.
 
 print("---Exercise 3---")
-
+# ==========================================
+# Exercise 3
+# Business question: What does a typical order size look like?
+# ==========================================
 plt.hist(df["revenue"], bins=20)
 plt.title("Order Size Distribution")
 plt.xlabel("Order Revenue ($)")
@@ -50,7 +59,10 @@ print("Mean:", df["revenue"].mean())
 # The graph is skewed to the right because the mean is much greater than the median. I think for a business analyst they would want to focus on the median because it is less affected by outliers. 
 
 print("---Exercise 4---")
-
+# ==========================================
+# Exercise 4
+# Business question: What is the average order size by month?
+# ==========================================
 avg_by_month = df.groupby("month")["revenue"].mean()
 plt.bar(avg_by_month.index, avg_by_month.values)
 plt.xticks(range(1, 13))
