@@ -35,3 +35,17 @@ plt.savefig("charts/q2_monthly_trend.png", dpi=150)
 plt.close()
 
 # December is the peak month with revenue 25.9% higher than the average monthly revenue.
+
+print("---Exercise 3---")
+
+plt.hist(df["revenue"], bins=20)
+plt.title("Order Size Distribution")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.savefig("charts/q3_order_distribution.png", dpi=150)
+plt.close()
+print("Median:", df["revenue"].median())
+print("Mean:", df["revenue"].mean())
+
+# The graph is skewed to the right because the mean is much greater than the median. I think for a business analyst they would want to focus on the median because it is less affected by outliers. 
+
