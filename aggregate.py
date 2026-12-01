@@ -78,3 +78,13 @@ plt.close()
 
 # Seaborn takes the DataFrame and column names directly, so I don't have to do it myself like with plt.bar. It also adds colors automatically.
 
+print("---Exercise 6---")
+
+by_region_agg = df.groupby("region").agg({"revenue": "sum", "order_id": "count"})
+print(by_region_agg)
+aov = by_region_agg["revenue"] / by_region_agg["order_id"]
+print(aov)
+
+# South has the most orders at 1,465.
+# North has the highest average order value at $459.07.
+
