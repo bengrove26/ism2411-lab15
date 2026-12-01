@@ -21,3 +21,17 @@ plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
 plt.close()
 
 # South is the top region with $610,185.68 in revenue.
+
+print("---Exercise 2---")
+
+monthly = df.groupby("month")["revenue"].sum()
+
+plt.plot(monthly.index, monthly.values, marker="o")
+plt.xticks(range(1, 13))
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Revenue ($)")
+plt.savefig("charts/q2_monthly_trend.png", dpi=150)
+plt.close()
+
+# December is the peak month with revenue 25.9% higher than the average monthly revenue.
