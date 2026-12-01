@@ -64,3 +64,17 @@ print(avg_by_month)
 # December has the lowest average order size, so its revenue peak must just come from more orders.
 # April has the highest average order size.
 
+print("---Exercise 5---")
+import seaborn as sns
+by_region = df.groupby("region")["revenue"].sum().reset_index().sort_values("revenue", ascending=False)
+print(by_region)
+
+sns.barplot(data=by_region, x="region", y="revenue")
+plt.title("Total Revenue by Region")
+plt.xlabel("Region")
+plt.ylabel("Revenue ($)")
+plt.savefig("charts/q1_revenue_by_region.png")
+plt.close()
+
+# Seaborn takes the DataFrame and column names directly, so I don't have to do it myself like with plt.bar. It also adds colors automatically.
+
