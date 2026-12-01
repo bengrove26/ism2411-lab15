@@ -49,3 +49,18 @@ print("Mean:", df["revenue"].mean())
 
 # The graph is skewed to the right because the mean is much greater than the median. I think for a business analyst they would want to focus on the median because it is less affected by outliers. 
 
+print("---Exercise 4---")
+
+avg_by_month = df.groupby("month")["revenue"].mean()
+plt.bar(avg_by_month.index, avg_by_month.values)
+plt.xticks(range(1, 13))
+plt.title("Average Order Size by Month")
+plt.xlabel("Month")
+plt.ylabel("Average Order Revenue ($)")
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.close()
+print(avg_by_month)
+
+# December has the lowest average order size, so its revenue peak must just come from more orders.
+# April has the highest average order size.
+
