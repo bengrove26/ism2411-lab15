@@ -1,3 +1,5 @@
+# Reflection 1: Yes I think they would be able to tell right away because the charts are clean and labeled nicely.
+# Reflection 3: I think in terms of difficult it is jut remmbering exactly what the different functions do and how to use them correclty. Once you know how to use one the rest is pretty straight foreward as to just following the code line by line.
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -24,7 +26,7 @@ plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
 plt.close()
 
 # South is the top region with $610,185.68 in revenue.
-
+# Reflection 2 - South drove $610,185.68 in revenue, which is 28.6% above the regional average of $474,613.31.
 print("---Exercise 2---")
 
 monthly = df.groupby("month")["revenue"].sum()
@@ -39,9 +41,10 @@ plt.xlabel("Month")
 plt.ylabel("Revenue ($)")
 plt.savefig("charts/q2_monthly_trend.png", dpi=150)
 plt.close()
+print(monthly.max())
 
 # December is the peak month with revenue 25.9% higher than the average monthly revenue.
-
+# Reflection 2 - December had $200,429.03 in revenue, which is 25.9% above the average monthly revenue. 
 print("---Exercise 3---")
 # ==========================================
 # Exercise 3
@@ -57,7 +60,7 @@ print("Median:", df["revenue"].median())
 print("Mean:", df["revenue"].mean())
 
 # The graph is skewed to the right because the mean is much greater than the median. I think for a business analyst they would want to focus on the median because it is less affected by outliers. 
-
+# Reflection 2 - The median order is $145.00, which is 64.9% below the mean of $412.76.
 print("---Exercise 4---")
 # ==========================================
 # Exercise 4
